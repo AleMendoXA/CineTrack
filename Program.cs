@@ -118,3 +118,58 @@ namespace CineTrack
 
             Thread.Sleep(500);
         }
+        static void Cancelacion(int[,] salas, int[] contadorReservas)
+        {
+            int fila = 0;
+            int columna = 0;
+            Console.Write("Ingrese el número de fila a cancelar: ");
+            while (!int.TryParse(Console.ReadLine(), out fila))
+            {
+                Console.WriteLine("Error. Intente de nuevo.");
+            }
+
+            Console.Write("Ingrese el número de columna a cancelar: ");
+            while (!int.TryParse(Console.ReadLine(), out columna))
+            {
+                Console.WriteLine("Error. Intente de nuevo.");
+            }
+
+            if (salas[fila - 1, columna - 1] == 1)
+            {
+                salas[fila - 1, columna - 1] = 0;
+                contadorReservas[0]--;
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("Reserva cancelada con éxito.");
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("El asiento ya estaba libre.");
+                Console.ResetColor();
+            }
+            Thread.Sleep(500);
+        }
+
+        static void Estadisticas(int[,] salas, int[] contadorReservas)
+        {
+            int ocupados = 0;
+            int libres = 0;
+
+            for (int i = 0; i < salas.GetLength(0); i++)
+            {
+                for (int j = 0; j < salas.GetLength(1); j++)
+                {
+                    if (salas[i, j] == 0)
+                        libres++;
+                    else
+                        ocupados++;
+                }
+            }
+
+            Console.WriteLine($"Asientos ocupados: {ocupados}");
+            Console.WriteLine($"Asientos libres: {libres}");
+            Console.WriteLine($"Total de reservas realizadas: {contadorReservas[0]}");
+        }
+    }
+}
